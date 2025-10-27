@@ -1,0 +1,6 @@
+#welcome to the circuit configuration file
+#this is where the circuit behaviour will be defined!
+
+1 1 0   # AND Gate 1: A B C'
+1 1 x   # AND Gate 2: A B (C doesn't matter)
+x 0 1   # AND Gate 3: B' C (A doesn't matter)
