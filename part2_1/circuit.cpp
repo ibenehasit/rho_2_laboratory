@@ -3,35 +3,28 @@
 #include <fstream>
 #include <stdexcept>
 
-// === COMPONENT CLASS IMPLEMENTATION ===
-
-// Constructor - sets up a component with all its properties
+// constructor 
 Component::Component(const std::string& compName, unsigned int node1, 
                    unsigned int node2, double compValue, CompType compType)
     : name(compName), n1(node1), n2(node2), value(compValue), type(compType) {
 }
 
-// Getters - simple functions that return component properties
+// getters 
 std::string Component::getName() const { return name; }
 unsigned int Component::getN1() const { return n1; }
 unsigned int Component::getN2() const { return n2; } 
 double Component::getValue() const { return value; }
 CompType Component::getType() const { return type; }
 
-// === CIRCUIT CLASS IMPLEMENTATION ===
-
-// Default constructor - creates empty circuit
+// default constructor
 Circuit::Circuit() : nC(0), nR(0), nV(0), nI(0), nN(0) {
     // Vector is automatically initialized empty - nothing to do!
 }
 
-// File constructor - creates circuit from description file
+// File constructor 
 Circuit::Circuit(const std::string& filename) : nC(0), nR(0), nV(0), nI(0), nN(0) {
     loadFromFile(filename);
 }
-
-// Destructor - NOT NEEDED! Vector automatically cleans itself up
-// Circuit::~Circuit() is defaulted in the header
 
 // Load circuit from file
 void Circuit::loadFromFile(const std::string& filename) {

@@ -7,7 +7,7 @@ void displayMenu(){
     std::cout << "2. Run the Fourier Series Simulator\n";
     std::cout << "3. Run the Logic Gate Simulator\n";
     std::cout << "4. Exit\n";
-    std::cout << "Enter your choice (1-4);";
+    std::cout << "Enter your choice (1-4); ";
 
 }
 
@@ -43,7 +43,7 @@ int main(){
                 std::cin.clear();
                 std::cin.ignore(10000, '\n');
                 break;
-                
+
         }
     }
 }

@@ -5,28 +5,27 @@
 #include <string>
 #include <vector>
 
-// Types of components in our circuit
+// component types
 enum CompType {
     resistor,
     voltage, 
     current
 };
 
-// Represents ONE circuit component (resistor, voltage source, etc.)
+// circuit components class
 class Component {
 private:
-    std::string name;  // e.g., "R1", "V1"
-    unsigned int n1;   // First connected node
-    unsigned int n2;   // Second connected node  
-    double value;      // Resistance, voltage, or current value
-    CompType type;     // What kind of component
-
+    std::string name;  // for example, "R1", "V1"
+    unsigned int n1;   // first connected node
+    unsigned int n2;   // second connected node  
+    double value;      // resistance, voltage, or current value
+    CompType type;     // type of component
 public:
-    // Constructor - creates a component with all its properties
+    // Constructor 
     Component(const std::string& name, unsigned int n1, unsigned int n2, 
               double value, CompType type);
     
-    // Getters - allow other code to read component properties
+    // getters
     std::string getName() const;
     unsigned int getN1() const; 
     unsigned int getN2() const;
@@ -34,7 +33,7 @@ public:
     CompType getType() const;
 };
 
-// Represents a WHOLE circuit with multiple components
+// Represents the whole circuit
 class Circuit {
 private:
     // Counters - track how many of each component type
@@ -48,26 +47,24 @@ private:
 
 public:
     // Constructors
-    Circuit();                              // Empty circuit
-    Circuit(const std::string& filename);   // Circuit from file
+    Circuit();                             
+    Circuit(const std::string& filename);   
     
-    // Destructor - automatically cleans up memory (thanks to vector!)
-    ~Circuit() = default;                   // Vector handles cleanup automatically
+    // Destructor 
+    ~Circuit() = default;                   
     
-    // Main function - analyzes circuit and prints results
     void analyse() const;
     
-    // Load circuit description from file
     void loadFromFile(const std::string& filename);
     
-    // Getters - allow reading circuit statistics
+    // getters
     unsigned int getTotalComponents() const;
     unsigned int getResistorCount() const;
     unsigned int getVoltageSourceCount() const; 
     unsigned int getCurrentSourceCount() const;
     unsigned int getNodeCount() const;
     
-    // Get component by index (useful for analysis)
+    // Get component by index
     const Component& getComponent(unsigned int index) const;
 };
 

@@ -6,13 +6,8 @@
 
 class LogicCircuit {
 private:
-    // DATA STRUCTURE 1: Input-to-AND mapping
-    // Stores what each AND gate requires from inputs
-    // Each inner vector: [a_requirement, b_requirement, c_requirement]
-    // Values: 1=true, 0=false, -1=don't care
     std::vector<std::vector<int>> andGateRequirements;
 
-    // PRIVATE METHODS (internal implementation details)
     void loadBehaviorFromFile(const std::string& filename) {
         // Reads the config file and populates andGateRequirements
         std::ifstream file(filename);
@@ -41,14 +36,12 @@ private:
     }
 
 public:
-    // PUBLIC INTERFACE (what users can do with the circuit)
-    
-    // Constructor - loads circuit behavior from file
+    // constructor - loads circuit behavior from file
     LogicCircuit(const std::string& filename) {
         loadBehaviorFromFile(filename);
     }
     
-    // Core function - evaluates circuit with given inputs
+    //evaluates circuit with given inputs
     bool evaluate(bool userA, bool userB, bool userC) {
         // DATA STRUCTURE 2: AND-to-OR mapping is handled here
         std::vector<bool> activatedANDGates;
@@ -88,7 +81,7 @@ public:
         return false;
     }
     
-    // User interaction - allows changing inputs dynamically
+    // user changes inputs a b and c
     void runInteractive() {
         std::cout << "\n=== Circuit Simulator ===" << std::endl;
         std::cout << "Enter inputs to test the circuit!\n" << std::endl;
