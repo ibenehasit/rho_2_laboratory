@@ -3,6 +3,7 @@
 
 void displayMenu(){
     std::cout << "\n===Welcome to the Ultimate Circuit Simulator===\n";
+    std::cout << "This is where the magic happens";
     std::cout << "1. Run the Resistor Circuit Simulator\n";
     std::cout << "2. Run the Fourier Series Simulator\n";
     std::cout << "3. Run the Logic Gate Simulator\n";
